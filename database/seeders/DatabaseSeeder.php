@@ -19,5 +19,13 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Запускаем сидеры для спортивной статистики
+        $this->call([
+            SportSeeder::class,
+            MatchCategorySeeder::class,
+            SportScoreConfigSeeder::class,
+            TestPlayerSeeder::class,
+        ]);
     }
 }
